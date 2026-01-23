@@ -1,0 +1,31 @@
+<div style="max-width: 700px; margin: 24px auto; padding: 0 16px;">
+  <h2>{{ id ? 'Editar produto' : 'Novo produto' }}</h2>
+
+  @if (loading) {
+    <p>Carregando...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div style="margin-bottom: 12px;">
+        <label>Nome</label><br />
+        <input formControlName="name" />
+
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <div style="color: red;">Nome obrigatório (mín. 2 caracteres).</div>
+        }
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label>Preço</label><br />
+        <input type="number" formControlName="price" />
+
+        @if (form.controls.price.touched && form.controls.price.invalid) {
+          <div style="color: red;">Preço inválido.</div>
+        }
+      </div>
+
+      <button type="submit">{{ id ? 'Atualizar' : 'Criar' }}</button>
+      &nbsp;
+      <a routerLink="/products">Cancelar</a>
+    </form>
+  }
+</div>

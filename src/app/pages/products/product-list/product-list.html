@@ -1,0 +1,43 @@
+<div style="max-width: 900px; margin: 24px auto; padding: 0 16px;">
+  <h2>Produtos</h2>
+
+  <a routerLink="/products/new">+ Novo</a>
+
+  @if (loading) {
+    <p>Carregando...</p>
+  } @else {
+    @if (error) {
+      <p style="color: red;">{{ error }}</p>
+    }
+
+    @if (products.length) {
+      <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 12px;">
+        <thead>
+          <tr>
+            <th style="width: 80px;">ID</th>
+            <th>Nome</th>
+            <th style="width: 140px;">Preço</th>
+            <th style="width: 220px;">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (p of products; track p.id) {
+            <tr>
+              <td>{{ p.id }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.price | number:'1.2-2' }}</td>
+              <td>
+                <a [routerLink]="['/products', p.id, 'edit']">Editar</a>
+                &nbsp;|&nbsp;
+                <button (click)="remove(p.id)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Nenhum produto cadastrado.</p>
+    }
+  }
+</div>
