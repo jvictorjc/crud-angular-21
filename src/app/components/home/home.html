@@ -1,0 +1,23 @@
+<p>Olá mundo! {{ name }}</p>
+
+<h1>{{ minhaPropsDeFora }}</h1>
+
+<button (click)="submit()">clique</button>
+
+@if (deveMostrar) {
+  <h1>Titulo aqui</h1>
+} @else if (name == "Teste") {
+  <h1>Titulo para teste</h1>
+} @else {
+  <h1>Teste false</h1>
+}
+
+@for (item of items; track item) {
+  <p>{{ item }}</p>
+}
+
+@for (item of listItems; track item.id) {
+  @if(item.id == "1"){
+    <h2>{{ name1 }}</h2>
+  }
+}
